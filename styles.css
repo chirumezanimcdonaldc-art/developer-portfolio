@@ -11,7 +11,7 @@ html {
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     background-color: #0a0a0a;
     color: #e4e4e7;
     line-height: 1.6;
@@ -260,7 +260,7 @@ body.menu-open {
     font-size: 6rem;
     color: white;
     position: relative;
-    overflow: visible;
+    overflow: hidden;
     cursor: default !important;
     user-select: none !important;
     pointer-events: none !important;
@@ -635,6 +635,11 @@ section {
     width: 20px;
 }
 
+.contact-method span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
 .social-links {
     display: flex;
     gap: 1rem;
@@ -815,6 +820,18 @@ section {
 }
 
 @media (max-width: 768px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-stats {
+        flex-wrap: wrap;
+    }
+
+    .stat {
+        flex: 1 1 200px;
+    }
+
     .hero-title {
         font-size: 2.5rem;
     }
@@ -885,4 +902,27 @@ textarea:focus {
 img {
     max-width: 100%;
     height: auto;
+}
+
+picture {
+    display: contents;
+}
+
+/* Reserve space to reduce layout shift while images load */
+.profile-img {
+    aspect-ratio: 3 / 4;
+}
+
+.project-image .project-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.project-image .project-img-portrait {
+    object-fit: contain;
+}
+
+.biometric-service-image {
+    aspect-ratio: 8 / 9;
 }

@@ -4,14 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>McDonald Chirumezani - Software Developer & IT Support Technician</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="McDonald Chirumezani - Full Stack Developer in Harare. React, Node.js, network setup and biometric device installation.">
+    <meta name="theme-color" content="#0a0a0a">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </noscript>
 </head>
@@ -54,7 +56,7 @@
             </div>
             <div class="hero-image">
                 <div class="hero-avatar">
-                    <img src="images/about.jpg" alt="McDonald Chirumezani" class="profile-img" fetchpriority="high" decoding="async" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-code\'></i>';">
+                    <picture><source srcset="images/about.webp" type="image/webp"><img src="images/about.jpg" alt="McDonald Chirumezani" class="profile-img" fetchpriority="high" decoding="async" width="480" height="640" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-code\'></i>';"></picture>
                 </div>
             </div>
         </div>
@@ -186,12 +188,12 @@
                 </div>
                 <div class="skill-category">
                     <h3>Network & Biometric Services</h3>
-                    <img
+                    <picture><source srcset="images/biometric-installation.webp" type="image/webp"><img
                         src="images/biometric-installation.jpg"
                         alt="Fingerprint biometric access device installation"
                         class="biometric-service-image"
                         loading="lazy"
-                        decoding="async">
+                        decoding="async" width="640" height="720"></picture>
                     <div class="skill-items">
                         <div class="skill-item">
                             <i class="fas fa-network-wired"></i>
@@ -222,7 +224,7 @@
             <div class="projects-grid">
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="images/payroll.jpg" alt="Employee Payroll System Dashboard" class="project-img" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <picture><source srcset="images/payroll.webp" type="image/webp"><img src="images/payroll.jpg" alt="Employee Payroll System Dashboard" class="project-img" loading="lazy" decoding="async" width="800" height="359" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="project-placeholder payroll-bg" style="display: none;">
                             <i class="fas fa-chart-line"></i>
                         </div>
@@ -247,7 +249,7 @@
 
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="images/parking-space.jpg" alt="ParkEase Parking Finder App" class="project-img" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <picture><source srcset="images/parking-space.webp" type="image/webp"><img src="images/parking-space.jpg" alt="ParkEase Parking Finder App" class="project-img" loading="lazy" decoding="async" width="800" height="370" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="project-placeholder parking-bg" style="display: none;">
                             <i class="fas fa-car"></i>
                         </div>
@@ -272,7 +274,7 @@
 
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="images/ffga.jpg" alt="Future Forward Generation Ambassadors Platform" class="project-img" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <picture><source srcset="images/ffga.webp" type="image/webp"><img src="images/ffga.jpg" alt="Future Forward Generation Ambassadors Platform" class="project-img" loading="lazy" decoding="async" width="800" height="361" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="project-placeholder leadership-bg" style="display: none;">
                             <i class="fas fa-users"></i>
                         </div>
@@ -297,7 +299,7 @@
 
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="images/smartsell-pos-screenshot.png" alt="SmartSell point-of-sale dashboard screenshot" class="project-img project-img-portrait" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <picture><source srcset="images/smartsell-pos-screenshot.webp" type="image/webp"><img src="images/smartsell-pos-screenshot.jpg" alt="SmartSell point-of-sale dashboard screenshot" class="project-img project-img-portrait" loading="lazy" decoding="async" width="600" height="760" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="project-placeholder" style="display: none;">
                             <i class="fas fa-cash-register"></i>
                         </div>
@@ -322,7 +324,7 @@
 
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="images/social-hub-screenshot.png" alt="Social Hub welcome screen screenshot" class="project-img project-img-portrait" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <picture><source srcset="images/social-hub-screenshot.webp" type="image/webp"><img src="images/social-hub-screenshot.jpg" alt="Social Hub welcome screen screenshot" class="project-img project-img-portrait" loading="lazy" decoding="async" width="440" height="496" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="project-placeholder" style="display: none;">
                             <i class="fas fa-users"></i>
                         </div>
@@ -405,6 +407,6 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>

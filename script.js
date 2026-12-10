@@ -76,11 +76,14 @@ window.addEventListener('scroll', () => {
     });
 }, { passive: true });
 
-// Intersection Observer for animations
+// Reveal-on-scroll animations (no-JS / fail-safe: content stays visible by default).
+// Elements are only hidden via JS just before observing, and force-revealed
+// after a timeout so a slow observer never leaves the page blank.
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const observerOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -50px 0px'
-};
+};;
 
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -93,16 +96,28 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 // Observe elements for scroll animations
+// Fail-safe: if IntersectionObserver is missing or slow, content remains visible.
 document.addEventListener('DOMContentLoaded', () => {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
     // Add animation classes to elements
     const animatedElements = document.querySelectorAll('.project-card, .skill-category, .about-content, .contact-content');
     
     animatedElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight && rect.bottom > 0;
+        if (inView) return; // already visible: leave it visible
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
         el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         observer.observe(el);
     });
+    // Safety net: never leave content hidden longer than 2.5s
+    setTimeout(() => {
+        animatedElements.forEach(el => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+        });
+    }, 2500);
 });
 
 const yearElement = document.getElementById('current-year');
@@ -135,12 +150,25 @@ const skillObserver = new IntersectionObserver((entries) => {
     });
 }, { threshold: 0.5 });
 
+if (reduceMotion || !('IntersectionObserver' in window)) {
+    // Leave skill items fully visible when animations are off / unsupported.
+} else {
 skillItems.forEach(item => {
+    const rect = item.getBoundingClientRect();
+    const inView = rect.top < window.innerHeight && rect.bottom > 0;
+    if (inView) return;
     item.style.opacity = '0';
     item.style.transform = 'translateY(20px) scale(0.9)';
     item.style.transition = 'all 0.5s ease';
     skillObserver.observe(item);
 });
+setTimeout(() => {
+    skillItems.forEach(item => {
+        item.style.opacity = '1';
+        item.style.transform = 'translateY(0) scale(1)';
+    });
+}, 2500);
+}
 
 // Contact form handling
 const contactForm = document.querySelector('.contact-form');
