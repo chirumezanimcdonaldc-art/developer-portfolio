@@ -422,6 +422,14 @@ section {
     background: #0a0a0a;
 }
 
+.network-planning-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+}
+
 .skill-items {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
